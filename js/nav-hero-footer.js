@@ -27,7 +27,7 @@
           <window.TheDot scale={0.9} showTag={true} color={T.INK} />
         </a>
         <div style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
-          {window.NAV_SECTIONS.map(s => (
+          {window.NAV_SECTIONS.filter(s => s.live).map(s => (
             <a key={s.key} href={s.href}
               style={{
                 fontFamily: T.SANS, fontSize: 12, fontWeight: 500, letterSpacing: '0.14em',
@@ -51,7 +51,7 @@
             onMouseEnter={e => e.currentTarget.style.background = T.INK_DEEP}
             onMouseLeave={e => e.currentTarget.style.background = T.INK}
           >
-            Begin &nbsp;→
+            Get Started! &nbsp;→
           </a>
         </div>
       </nav>
@@ -62,6 +62,7 @@
   // HERO — editorial, restrained, type-led
   // ──────────────────────────────────────────────────────────────────────
   window.Hero = function Hero() {
+    const SHOW_STATS = false; // flip to true once we have real placement stats to show
     return (
       <section id="top" style={{
         background: T.PAPER, color: T.INK, padding: '180px 72px 80px',
@@ -104,42 +105,41 @@
             are <span style={{ fontStyle: 'italic', color: T.OXBLOOD }}>quietly</span> made<span style={{ color: T.GOLD }}>.</span>
           </h1>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 48, marginTop: 72, alignItems: 'stretch' }}>
-            <div style={{ fontFamily: T.SERIF, fontSize: 22, fontStyle: 'italic', lineHeight: 1.55, opacity: 0.88 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: SHOW_STATS ? '1.2fr 1fr' : '1fr', gap: 48, marginTop: 72, alignItems: 'stretch' }}>
+            <div style={{ fontFamily: T.SERIF, fontSize: 22, fontStyle: 'italic', lineHeight: 1.55, opacity: 0.88, maxWidth: SHOW_STATS ? 'none' : 640 }}>
               We prepare a small number of students each year for entry into universities of their choice. Quietly, meticulously, and without shortcuts.
               <div style={{ display: 'flex', gap: 12, marginTop: 40 }}>
                 <a href="contact.html" style={{ fontFamily: T.SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', textDecoration: 'none', color: T.PAPER, background: T.INK, border: 'none', padding: '18px 28px', display: 'inline-block' }}>
-                  Begin a reading &nbsp;→
-                </a>
-                <a href="outcomes.html" style={{ fontFamily: T.SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', textDecoration: 'none', color: T.INK, background: 'transparent', border: `1px solid ${T.INK}`, padding: '18px 28px', display: 'inline-block' }}>
-                  Our outcomes
+                  Get Started! &nbsp;→
                 </a>
               </div>
             </div>
             {/* Gilded stat card */}
-            <div style={{ background: T.INK, color: T.PAPER, padding: 36, position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div style={{ position: 'absolute', top: -6, left: -6, width: 40, height: 40, border: `2px solid ${T.GOLD}`, borderRight: 'none', borderBottom: 'none' }} />
-              <div style={{ position: 'absolute', bottom: -6, right: -6, width: 40, height: 40, border: `2px solid ${T.GOLD}`, borderLeft: 'none', borderTop: 'none' }} />
-              <div>
-                <div style={{ fontFamily: T.MONO, fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: T.GOLD, opacity: 0.9 }}>
-                  ✦ &nbsp; Class of 2026
-                </div>
-                <div style={{ fontFamily: T.SERIF, fontSize: 128, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1, marginTop: 18, color: T.PAPER }}>
-                  94<span style={{ color: T.GOLD }}>%</span>
-                </div>
-                <div style={{ fontFamily: T.SERIF, fontSize: 15, fontStyle: 'italic', opacity: 0.82, marginTop: 14, maxWidth: 240, lineHeight: 1.5 }}>
-                  placed at a top-choice programme — across Ivy, Oxbridge and Russell Group institutions.
-                </div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 40, paddingTop: 24, borderTop: `1px solid ${T.RULE_DARK}` }}>
-                {[['24', 'Cohort'], ['7', 'Yrs'], ['2', 'Offices']].map(([n, l]) => (
-                  <div key={l}>
-                    <div style={{ fontFamily: T.SERIF, fontSize: 32, color: T.GOLD, lineHeight: 1 }}>{n}</div>
-                    <div style={{ fontFamily: T.MONO, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', opacity: 0.6, marginTop: 6 }}>{l}</div>
+            {SHOW_STATS && (
+              <div style={{ background: T.INK, color: T.PAPER, padding: 36, position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div style={{ position: 'absolute', top: -6, left: -6, width: 40, height: 40, border: `2px solid ${T.GOLD}`, borderRight: 'none', borderBottom: 'none' }} />
+                <div style={{ position: 'absolute', bottom: -6, right: -6, width: 40, height: 40, border: `2px solid ${T.GOLD}`, borderLeft: 'none', borderTop: 'none' }} />
+                <div>
+                  <div style={{ fontFamily: T.MONO, fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: T.GOLD, opacity: 0.9 }}>
+                    ✦ &nbsp; Class of 2026
                   </div>
-                ))}
+                  <div style={{ fontFamily: T.SERIF, fontSize: 128, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1, marginTop: 18, color: T.PAPER }}>
+                    94<span style={{ color: T.GOLD }}>%</span>
+                  </div>
+                  <div style={{ fontFamily: T.SERIF, fontSize: 15, fontStyle: 'italic', opacity: 0.82, marginTop: 14, maxWidth: 240, lineHeight: 1.5 }}>
+                    placed at a top-choice programme — across Ivy, Oxbridge and Russell Group institutions.
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 40, paddingTop: 24, borderTop: `1px solid ${T.RULE_DARK}` }}>
+                  {[['24', 'Cohort'], ['7', 'Yrs'], ['2', 'Offices']].map(([n, l]) => (
+                    <div key={l}>
+                      <div style={{ fontFamily: T.SERIF, fontSize: 32, color: T.GOLD, lineHeight: 1 }}>{n}</div>
+                      <div style={{ fontFamily: T.MONO, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', opacity: 0.6, marginTop: 6 }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -174,7 +174,7 @@
           <div>
             <window.Eyebrow>Practice</window.Eyebrow>
             <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 10, fontFamily: T.SERIF, fontSize: 15, opacity: 0.85 }}>
-              {window.NAV_SECTIONS.map(s => (
+              {window.NAV_SECTIONS.filter(s => s.live).map(s => (
                 <a key={s.key} href={s.href} style={{ color: T.INK, textDecoration: 'none' }}>{s.label}</a>
               ))}
             </div>

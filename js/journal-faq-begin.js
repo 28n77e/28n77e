@@ -197,10 +197,10 @@
           <div style={{ position: 'sticky', top: 120 }}>
             <window.Eyebrow color={T.PAPER}>§07 · Begin</window.Eyebrow>
             <h2 style={{ fontFamily: T.SERIF, fontSize: 72, fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.02, margin: '28px 0 32px' }}>
-              Write us<br />a <span style={{ fontStyle: 'italic' }}>letter</span><span style={{ color: T.GOLD }}>.</span>
+              Ready to <span style={{ fontStyle: 'italic' }}>get started</span><span style={{ fontStyle: 'italic', color: T.GOLD }}>?</span>
             </h2>
             <div style={{ fontFamily: T.SERIF, fontSize: 17, fontStyle: 'italic', opacity: 0.8, lineHeight: 1.6, maxWidth: 380 }}>
-              A partner reads every intake within five working days. If we're the right practice for you, we'll write back with a reading date. If not, we'll refer you thoughtfully.
+              We process every enquiry within two working days.
             </div>
             {/* Stepper */}
             <div style={{ marginTop: 64, display: 'flex', flexDirection: 'column', gap: 16 }}>

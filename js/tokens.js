@@ -17,14 +17,16 @@ window.THE_TOKENS = {
   MONO: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
 };
 
-// Primary nav — shared by SiteNav and Footer across every page
+// Primary nav — shared by SiteNav and Footer across every page.
+// `live: false` pages stay fully built (see js/pages/) but are hidden from
+// nav/footer and show a "coming soon" placeholder until flipped to true.
 window.NAV_SECTIONS = [
-  { key: 'home', href: 'index.html', label: 'Home' },
-  { key: 'about', href: 'about.html', label: 'About' },
-  { key: 'approach', href: 'approach.html', label: 'Approach' },
-  { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes' },
-  { key: 'journal', href: 'journal.html', label: 'Journal' },
-  { key: 'faq', href: 'faq.html', label: 'FAQ' },
+  { key: 'home', href: 'index.html', label: 'Home', live: true },
+  { key: 'about', href: 'about.html', label: 'About', live: true },
+  { key: 'approach', href: 'approach.html', label: 'Approach', live: false },
+  { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes', live: false },
+  { key: 'journal', href: 'journal.html', label: 'Journal', live: false },
+  { key: 'faq', href: 'faq.html', label: 'FAQ', live: false },
 ];
 
 // The seal lockup — always rendered the same way across the site
@@ -57,6 +59,35 @@ window.Eyebrow = function Eyebrow({ children, color, align = 'left' }) {
       fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase',
       color: color || T.INK, opacity: 0.6, textAlign: align,
     }}>{children}</div>
+  );
+};
+
+// Placeholder for pages not yet public — swapped in by js/pages/*.js while
+// `live: false` in NAV_SECTIONS above; the real page component keeps living
+// in content-sections.js / journal-faq-begin.js untouched.
+window.ComingSoon = function ComingSoon({ label }) {
+  const T = window.THE_TOKENS;
+  return (
+    <section style={{
+      background: T.PAPER, color: T.INK, minHeight: '80vh',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      textAlign: 'center', padding: '220px 72px 160px',
+    }}>
+      <window.Eyebrow>§ · {label}</window.Eyebrow>
+      <h1 style={{ fontFamily: T.SERIF, fontSize: 64, fontWeight: 300, letterSpacing: '-0.03em', margin: '28px 0 20px' }}>
+        Under <span style={{ fontStyle: 'italic', color: T.GOLD }}>construction</span><span style={{ color: T.GOLD }}>.</span>
+      </h1>
+      <div style={{ fontFamily: T.SERIF, fontSize: 18, fontStyle: 'italic', opacity: 0.75, maxWidth: 460, lineHeight: 1.6 }}>
+        This page is being prepared and will be published shortly. In the meantime, write to us — we read every letter personally.
+      </div>
+      <a href="contact.html" style={{
+        marginTop: 40, fontFamily: T.SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em',
+        textTransform: 'uppercase', textDecoration: 'none', color: T.PAPER, background: T.INK,
+        padding: '18px 32px', display: 'inline-block',
+      }}>
+        Get Started! &nbsp;→
+      </a>
+    </section>
   );
 };
 
