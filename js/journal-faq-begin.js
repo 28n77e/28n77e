@@ -138,7 +138,7 @@
     const [step, setStep] = React.useState(0);
     const [data, setData] = React.useState({
       firstName: '', lastName: '', email: '', phone: '',
-      track: '', year: '', currentSchool: '', curriculum: '', curriculumOther: '', schools: [''], gpa: '', test: '',
+      track: '', year: '', currentSchool: '', curriculum: '', curriculumOther: '', curriculumState: '', schools: [''], gpa: '', test: '',
       background: '', extracurriculars: '', whyUniversities: '', aboutYou: '',
     });
     const [submitted, setSubmitted] = React.useState(false);
@@ -166,6 +166,7 @@
         if (!data.currentSchool) e.currentSchool = 'Required';
         if (!data.curriculum) e.curriculum = 'Pick one';
         else if (data.curriculum === 'Other' && !data.curriculumOther) e.curriculumOther = 'Tell us which';
+        else if (data.curriculum === 'State Board' && !data.curriculumState) e.curriculumState = 'Tell us which state';
         if (!data.year) e.year = 'Required';
         if (!data.gpa) e.gpa = 'Required';
       }
@@ -178,9 +179,57 @@
       return Object.keys(e).length === 0;
     };
 
+    const [sending, setSending] = React.useState(false);
+    const [sendError, setSendError] = React.useState(false);
+
     const next = () => { if (validate()) setStep(s => s + 1); };
     const back = () => setStep(s => Math.max(0, s - 1));
-    const send = () => { if (validate()) setSubmitted(true); };
+
+    const send = () => {
+      if (!validate()) return;
+      setSending(true);
+      setSendError(false);
+
+      const curriculumLabel = data.curriculum === 'Other' ? `Other — ${data.curriculumOther}`
+        : data.curriculum === 'State Board' ? `State Board — ${data.curriculumState}`
+        : data.curriculum;
+
+      fetch('https://formsubmit.co/ajax/connect@28N77E.in', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New enquiry — ${data.firstName} ${data.lastName}`,
+          _template: 'table',
+          'First Name': data.firstName,
+          'Last Name': data.lastName,
+          'Email': data.email,
+          'Phone': data.phone,
+          'Track': data.track,
+          'Current School': data.currentSchool,
+          'Curriculum': curriculumLabel,
+          'Current Year / Class': data.year,
+          'School Scores': data.gpa,
+          'Standardised Tests': data.test || '—',
+          'Top Universities of Choice': data.schools.filter(s => s.trim()).join(' · '),
+          'Extracurriculars': data.extracurriculars,
+          'Why These Universities?': data.whyUniversities,
+          'Anything Else?': data.aboutYou || '—',
+        }),
+      })
+        .then(res => res.json())
+        .then(res => {
+          setSending(false);
+          if (res && (res.success === true || res.success === 'true')) {
+            setSubmitted(true);
+          } else {
+            setSendError(true);
+          }
+        })
+        .catch(() => {
+          setSending(false);
+          setSendError(true);
+        });
+    };
 
     if (submitted) {
       return (
@@ -272,6 +321,12 @@
                       {errors.curriculumOther && <div style={{ fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.1em', color: T.GOLD, marginTop: 8 }}>· {errors.curriculumOther}</div>}
                     </div>
                   )}
+                  {data.curriculum === 'State Board' && (
+                    <div style={{ marginTop: 16 }}>
+                      <Input value={data.curriculumState} onChange={v => set('curriculumState', v)} placeholder="Tell us which state" />
+                      {errors.curriculumState && <div style={{ fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.1em', color: T.GOLD, marginTop: 8 }}>· {errors.curriculumState}</div>}
+                    </div>
+                  )}
                 </Field>
                 <Grid2>
                   <Field label="Current Year / Class" err={errors.year}>
@@ -329,12 +384,17 @@
             {step === 3 && (
               <Fieldset title="Before you send." sub="A last look at what reaches our pouch.">
                 <Summary data={data} />
+                {sendError && (
+                  <div style={{ fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.1em', color: T.GOLD, marginTop: 24 }}>
+                    · Something went wrong sending this — please try again.
+                  </div>
+                )}
               </Fieldset>
             )}
 
             {/* Nav */}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 48, paddingTop: 32, borderTop: `1px solid ${T.RULE_DARK}` }}>
-              <button onClick={back} disabled={step === 0} style={{
+              <button onClick={back} disabled={step === 0 || sending} style={{
                 fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase',
                 background: 'transparent', border: 'none', color: T.PAPER, opacity: step === 0 ? 0.3 : 0.7,
                 cursor: step === 0 ? 'default' : 'pointer', padding: '12px 0',
@@ -345,10 +405,11 @@
                   background: T.PAPER, color: T.INK, border: 'none', padding: '16px 32px', cursor: 'pointer',
                 }}>Continue &nbsp;→</button>
               ) : (
-                <button onClick={send} style={{
+                <button onClick={send} disabled={sending} style={{
                   fontFamily: T.SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase',
-                  background: T.GOLD, color: T.INK, border: 'none', padding: '16px 32px', cursor: 'pointer',
-                }}>Send &nbsp;✍</button>
+                  background: T.GOLD, color: T.INK, border: 'none', padding: '16px 32px',
+                  cursor: sending ? 'default' : 'pointer', opacity: sending ? 0.6 : 1,
+                }}>{sending ? 'Sending…' : <React.Fragment>Send &nbsp;✍</React.Fragment>}</button>
               )}
             </div>
           </div>
@@ -437,7 +498,9 @@
       ['Phone', data.phone || '—'],
       ['Track', data.track],
       ['Current School', data.currentSchool || '—'],
-      ['Curriculum', data.curriculum === 'Other' ? (data.curriculumOther || 'Other') : (data.curriculum || '—')],
+      ['Curriculum', data.curriculum === 'Other' ? (data.curriculumOther || 'Other')
+        : data.curriculum === 'State Board' ? (data.curriculumState ? `State Board (${data.curriculumState})` : 'State Board')
+        : (data.curriculum || '—')],
       ['Year', data.year],
       ['School Scores', data.gpa],
       ['Tests', data.test || '—'],
