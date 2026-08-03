@@ -62,14 +62,6 @@
   // HERO — editorial, restrained, type-led
   // ──────────────────────────────────────────────────────────────────────
   window.Hero = function Hero() {
-    const [t, setT] = React.useState(0);
-    React.useEffect(() => {
-      const id = setInterval(() => setT(v => v + 1), 2400);
-      return () => clearInterval(id);
-    }, []);
-    const rotations = ['Harvard', 'Yale', 'Princeton', 'Columbia', 'Brown', 'Dartmouth', 'Cornell', 'Penn'];
-    const current = rotations[t % rotations.length];
-
     return (
       <section id="top" style={{
         background: T.PAPER, color: T.INK, padding: '180px 72px 80px',
@@ -114,11 +106,7 @@
 
           <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 48, marginTop: 72, alignItems: 'stretch' }}>
             <div style={{ fontFamily: T.SERIF, fontSize: 22, fontStyle: 'italic', lineHeight: 1.55, opacity: 0.88 }}>
-              We prepare a small number of students each year for entry into{' '}
-              <span style={{ borderBottom: `2px solid ${T.GOLD}`, color: T.OXBLOOD, fontStyle: 'normal', fontWeight: 500, padding: '0 4px' }}>
-                {current}
-              </span>{' '}
-              and its peers. Quietly, meticulously, and without shortcuts.
+              We prepare a small number of students each year for entry into universities of their choice. Quietly, meticulously, and without shortcuts.
               <div style={{ display: 'flex', gap: 12, marginTop: 40 }}>
                 <a href="contact.html" style={{ fontFamily: T.SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', textDecoration: 'none', color: T.PAPER, background: T.INK, border: 'none', padding: '18px 28px', display: 'inline-block' }}>
                   Begin a reading &nbsp;→
