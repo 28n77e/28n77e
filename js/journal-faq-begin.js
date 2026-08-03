@@ -182,7 +182,7 @@
             Received<span style={{ color: T.GOLD }}>.</span>
           </div>
           <div style={{ fontFamily: T.SERIF, fontSize: 22, fontStyle: 'italic', opacity: 0.85, maxWidth: 560, margin: '40px auto 0', lineHeight: 1.6 }}>
-            Thank you, {data.firstName}. A partner will read your letter and reply within five working days — from <span style={{ borderBottom: `1px solid ${T.GOLD}` }}>connect@28n77e.in</span>.
+            Thank you, {data.firstName}. A partner will read your letter and reply within five working days — from <span style={{ borderBottom: `1px solid ${T.GOLD}` }}>connect@28N77E.in</span>.
           </div>
           <div style={{ fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.24em', textTransform: 'uppercase', marginTop: 48, opacity: 0.55 }}>
             Reference · {Date.now().toString(36).toUpperCase().slice(-6)}

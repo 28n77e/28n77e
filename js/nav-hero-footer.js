@@ -24,7 +24,7 @@
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         <a href="index.html" style={{ textDecoration: 'none' }}>
-          <window.TheDot scale={0.9} showTag={false} color={T.INK} />
+          <window.TheDot scale={0.9} showTag={true} color={T.INK} />
         </a>
         <div style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
           {window.NAV_SECTIONS.map(s => (
@@ -83,14 +83,14 @@
         <div aria-hidden="true" style={{ position: 'absolute', top: 0, right: 0, width: 180, height: '100%', background: T.OXBLOOD, opacity: 0.92 }} />
         <div aria-hidden="true" style={{ position: 'absolute', top: 0, right: 180, width: 8, height: '100%', background: T.GOLD }} />
         <div aria-hidden="true" style={{ position: 'absolute', bottom: 60, right: 40, width: 100, color: T.PAPER, fontFamily: T.MONO, fontSize: 9, letterSpacing: '0.3em', writingMode: 'vertical-rl', transform: 'rotate(180deg)', opacity: 0.6 }}>
-          THE HIGHER EDUCATION · MMXXV
+          THE HIGHER EDUCATION · MMXXVI
         </div>
 
         <div style={{ position: 'relative', paddingRight: 200 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 64 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ width: 8, height: 8, background: T.GOLD, borderRadius: '50%' }} />
-              <window.Eyebrow>MMXXV &nbsp;·&nbsp; A Boutique Practice &nbsp;·&nbsp; <span style={{ color: T.OXBLOOD }}>Ivy League &amp; Peer Institutions</span></window.Eyebrow>
+              <window.Eyebrow>MMXXVI &nbsp;·&nbsp; A Boutique Practice &nbsp;·&nbsp; <span style={{ color: T.OXBLOOD }}>Ivy League &amp; Peer Institutions</span></window.Eyebrow>
             </div>
           </div>
 
@@ -180,7 +180,7 @@
           <div>
             <window.TheDot color={T.INK} dotColor={T.GOLD} tagColor={T.INK} scale={1.3} />
             <div style={{ fontFamily: T.SERIF, fontSize: 16, fontStyle: 'italic', marginTop: 28, opacity: 0.8, lineHeight: 1.6, maxWidth: 360 }}>
-              A boutique admissions practice for the Ivy League and peer institutions. Since 2019.
+              A boutique admissions practice. Since 2020.
             </div>
           </div>
           <div>
@@ -195,13 +195,13 @@
             <window.Eyebrow>Offices</window.Eyebrow>
             <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 14, fontFamily: T.SERIF, fontSize: 15, opacity: 0.85, fontStyle: 'italic' }}>
               <div>New Delhi</div>
-              <div>Bangalore</div>
+              <div>Bengaluru</div>
             </div>
           </div>
           <div>
             <window.Eyebrow>Correspondence</window.Eyebrow>
             <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 10, fontFamily: T.SERIF, fontSize: 15, opacity: 0.85 }}>
-              <a href="mailto:connect@28n77e.in" style={{ color: T.INK, textDecoration: 'none', borderBottom: `1px solid ${T.GOLD}`, paddingBottom: 2, alignSelf: 'flex-start' }}>connect@28n77e.in</a>
+              <a href="mailto:connect@28N77E.in" style={{ color: T.INK, textDecoration: 'none', borderBottom: `1px solid ${T.GOLD}`, paddingBottom: 2, alignSelf: 'flex-start' }}>connect@28N77E.in</a>
               <a href="tel:+919886085668" style={{ color: T.INK, textDecoration: 'none' }}>+91 98860 85668</a>
               <div style={{ fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.18em', marginTop: 12, opacity: 0.55 }}>CONSULTATIONS · BY APPOINTMENT</div>
             </div>
@@ -209,7 +209,7 @@
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 32, fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', opacity: 0.5 }}>
           <div>© 2026 · 28N 77E — The Higher Education Consultants LLP</div>
-          <div>The Higher Education · EST · MMXXV</div>
+          <div>The Higher Education · EST · MMXXVI</div>
         </div>
       </footer>
     );

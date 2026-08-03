@@ -233,7 +233,7 @@
 
         {/* Universities wall */}
         <div style={{ marginTop: 120 }}>
-          <window.Eyebrow>Partner admits · 2019 — 2026</window.Eyebrow>
+          <window.Eyebrow>Partner admits · 2020 — 2026</window.Eyebrow>
           <div style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: '8px 28px', fontFamily: T.SERIF, fontSize: 28, fontWeight: 300, letterSpacing: '-0.01em', lineHeight: 1.35, color: T.INK }}>
             {[
               'Harvard', 'Yale', 'Princeton', 'Columbia', 'Brown', 'Dartmouth', 'Cornell', 'Penn',
