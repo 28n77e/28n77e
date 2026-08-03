@@ -82,10 +82,10 @@
     const qs = [
       { q: 'When should we begin?', a: 'For undergraduate candidates, ideally eighteen months before the first application deadline — Year 11 for most systems. Earlier is fine; later is possible but narrows the Portfolio stage. Graduate candidates we take on with nine months of runway.' },
       { q: 'How many students do you accept each year?', a: 'Twenty-four. Across all four tracks — undergraduate, transfer, graduate, scholarship. We decline more candidates than we take on. Capacity is the constraint, not revenue.' },
-      { q: 'Do you guarantee admission?', a: 'No, and we are wary of anyone who does. Admissions is a reading — not a formula. What we guarantee is the quality of preparation: a stronger application than the student would have produced alone.' },
+      { q: 'Do you guarantee admission?', a: 'No, and we are wary of anyone who does. Admissions is an assessment — not a formula. What we guarantee is the quality of preparation: a stronger application than the student would have produced alone.' },
       { q: 'Do you work with students outside India?', a: 'Yes. Roughly a third of our cohort is based abroad — London, Singapore, Dubai, New York, Kenya. Video-first, with in-person intensives at our two offices each quarter.' },
-      { q: 'What are your fees?', a: 'Engagement begins at ₹6 lakh (undergraduate, full-cycle) and scales with track, number of programmes, and test preparation. A detailed letter of engagement follows the initial reading. We offer a limited number of pro bono seats; mention it in your Begin letter.' },
-      { q: 'Can I speak to past candidates?', a: 'After the Reading, yes. We will introduce you to two alumni, matched to your track and profile. They speak to us frankly; we ask them to speak to you the same way.' },
+      { q: 'What are your fees?', a: 'Engagement begins at ₹6 lakh (undergraduate, full-cycle) and scales with track, number of programmes, and test preparation. A detailed letter of engagement follows the initial assessment. We offer a limited number of pro bono seats; mention it in your Begin letter.' },
+      { q: 'Can I speak to past candidates?', a: 'After the Assessment, yes. We will introduce you to two alumni, matched to your track and profile. They speak to us frankly; we ask them to speak to you the same way.' },
     ];
     return (
       <section id="faq" style={{ background: T.PAPER_WARM, padding: '140px 72px', color: T.INK }}>

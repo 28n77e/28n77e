@@ -166,7 +166,7 @@
       <footer style={{ background: T.PAPER, color: T.INK, padding: '80px 72px 40px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 48, paddingBottom: 64, borderBottom: `1px solid ${T.RULE}` }}>
           <div>
-            <window.TheDot color={T.INK} dotColor={T.GOLD} tagColor={T.INK} scale={1.3} />
+            <window.TheDot scale={0.9} showTag={true} color={T.INK} />
             <div style={{ fontFamily: T.SERIF, fontSize: 16, fontStyle: 'italic', marginTop: 28, opacity: 0.8, lineHeight: 1.6, maxWidth: 360 }}>
               A boutique admissions practice. Since 2020.
             </div>

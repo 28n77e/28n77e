@@ -23,7 +23,7 @@ window.THE_TOKENS = {
 window.NAV_SECTIONS = [
   { key: 'home', href: 'index.html', label: 'Home', live: true },
   { key: 'about', href: 'about.html', label: 'About', live: true },
-  { key: 'approach', href: 'approach.html', label: 'Approach', live: false },
+  { key: 'approach', href: 'approach.html', label: 'Approach', live: true },
   { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes', live: false },
   { key: 'journal', href: 'journal.html', label: 'Journal', live: false },
   { key: 'faq', href: 'faq.html', label: 'FAQ', live: false },
@@ -37,12 +37,13 @@ window.TheDot = function TheDot({ color, scale = 1, showTag = true, tagColor }) 
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 * scale, lineHeight: 1 }}>
       <img src="assets/logo.png" alt="28N 77E seal" style={{ height: 96 * scale, width: 96 * scale, display: 'block', flexShrink: 0 }} />
-      <div style={{ fontFamily: T.SERIF, fontSize: 22 * scale, fontWeight: 500, letterSpacing: '0.01em', color: ink, lineHeight: 1 }}>
+      <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 22 * scale, fontWeight: 600, letterSpacing: '0.01em', color: ink, lineHeight: 1, whiteSpace: 'nowrap' }}>
         28N 77E
       </div>
       {showTag && (
-        <div style={{ marginLeft: 2 * scale, paddingLeft: 14 * scale, borderLeft: `1px solid ${tag}`, height: 32 * scale, display: 'flex', alignItems: 'center' }}>
-          <div style={{ fontFamily: T.SANS, fontSize: 10 * scale, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: tag, lineHeight: 1, whiteSpace: 'nowrap' }}>
+        <div style={{ marginLeft: 2 * scale, display: 'flex', alignItems: 'center', gap: 10 * scale }}>
+          <div style={{ fontFamily: T.SERIF, fontSize: 16 * scale, color: tag, lineHeight: 1 }}>—</div>
+          <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 24 * scale, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: tag, lineHeight: 1, whiteSpace: 'nowrap' }}>
             The Higher Education Consultants
           </div>
         </div>

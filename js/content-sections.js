@@ -38,7 +38,7 @@
   window.Approach = function Approach() {
     const [active, setActive] = React.useState(0);
     const stages = [
-      { code: 'I',   tempo: 'Largo',       title: 'The Reading',   sub: 'Apr — Jul, Year 11', body: 'We meet the student. We read their school record, their drafts, their room. A written assessment follows — our estimate of fit, and our candor about gaps.' },
+      { code: 'I',   tempo: 'Largo',       title: 'Assessment',    sub: 'Apr — Jul, Year 11', body: 'We meet the student. We read their school record, their drafts, their room. A written assessment follows — our estimate of fit, and our candor about gaps.' },
       { code: 'II',  tempo: 'Andante',     title: 'The List',      sub: 'Jul — Aug',          body: 'A shortlist of 12–16 institutions, half ambition and half calibration. Not a factory list; a portrait of where this particular mind might flourish.' },
       { code: 'III', tempo: 'Moderato',    title: 'The Portfolio', sub: 'Jun — Sep',          body: 'Research, fieldwork, public writing, labs, launched projects. What the student does outside school becomes the spine of the application.' },
       { code: 'IV',  tempo: 'Allegretto',  title: 'The Instrument',sub: 'Aug — Nov',          body: 'Tests, when they still matter. We coach SAT, ACT, GRE, GMAT, and the English proficiency tests to the score the list demands — and not a point more.' },
@@ -56,7 +56,7 @@
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ width: 8, height: 8, background: T.GOLD, borderRadius: '50%' }} />
-              <window.Eyebrow color={T.PAPER}>§02 · Approach &nbsp;·&nbsp; <span style={{ color: T.GOLD }}>Opus MMXXV</span></window.Eyebrow>
+              <window.Eyebrow color={T.PAPER}>§02 · Approach &nbsp;·&nbsp; <span style={{ color: T.GOLD }}>Opus MMXXVI</span></window.Eyebrow>
             </div>
             <h2 style={{ fontFamily: T.SERIF, fontSize: 72, fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.02, margin: '28px 0 0' }}>
               A craft in <span style={{ fontStyle: 'italic', color: T.GOLD }}>seven</span><br />movements<span style={{ color: T.GOLD }}>.</span>
@@ -189,7 +189,7 @@
             </h2>
           </div>
           <div style={{ fontFamily: T.SERIF, fontSize: 17, fontStyle: 'italic', opacity: 0.75, lineHeight: 1.55 }}>
-            We name schools, not students — names are always anonymised. A full list, with references, is shared after the initial reading.
+            We name schools, not students — names are always anonymised. A full list, with references, is shared after the initial assessment.
           </div>
         </div>
 
