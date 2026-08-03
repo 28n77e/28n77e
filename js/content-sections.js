@@ -38,12 +38,12 @@
   window.Approach = function Approach() {
     const [active, setActive] = React.useState(0);
     const stages = [
-      { code: 'I',   tempo: 'Largo',       title: 'Assessment',    sub: 'Apr — Jul, Year 11', body: 'We meet the student. We read their school record, their drafts, their room. A written assessment follows — our estimate of fit, and our candor about gaps.' },
-      { code: 'II',  tempo: 'Andante',     title: 'The List',      sub: 'Jul — Aug',          body: 'A shortlist of 12–16 institutions, half ambition and half calibration. Not a factory list; a portrait of where this particular mind might flourish.' },
-      { code: 'III', tempo: 'Moderato',    title: 'The Portfolio', sub: 'Jun — Sep',          body: 'Research, fieldwork, public writing, labs, launched projects. What the student does outside school becomes the spine of the application.' },
-      { code: 'IV',  tempo: 'Allegretto',  title: 'The Instrument',sub: 'Aug — Nov',          body: 'Tests, when they still matter. We coach SAT, ACT, GRE, GMAT, and the English proficiency tests to the score the list demands — and not a point more.' },
-      { code: 'V',   tempo: 'Cantabile',   title: 'The Essays',    sub: 'Sep — Dec',          body: 'The single most-weighted artefact. Twelve drafts is not uncommon. We read like admissions officers, not teachers.' },
-      { code: 'VI',  tempo: 'Con fuoco',   title: 'The Submission',sub: 'Nov — Jan',          body: 'Common App, UCAS, Coalition, direct. Proofreading, tracking, and the nerve-steadying final read.' },
+      { code: 'I',   tempo: 'Largo',       title: 'Assessment',    sub: 'Apr — Jul',          body: 'We meet the student. We read their school record, their drafts, their room. Continued interactions follow — our estimate of fit, and our candor about gaps.' },
+      { code: 'II',  tempo: 'Andante',     title: 'The List',      sub: 'Apr — Nov',          body: 'A shortlist of 12–16 institutions, half ambition and half calibration. Not a factory list; a portrait of where this particular mind might flourish.' },
+      { code: 'III', tempo: 'Moderato',    title: 'The Portfolio', sub: 'Ongoing',            body: 'Research, fieldwork, public writing, labs, launched projects. What the student does outside school becomes the spine of the application.' },
+      { code: 'IV',  tempo: 'Allegretto',  title: 'The Instrument',sub: 'Earlier the better…', body: 'Tests, when they still matter. We not only assess but also guide on required standardized tests — SAT, ACT, GRE, GMAT, and the English proficiency tests — to the score the list demands.' },
+      { code: 'V',   tempo: 'Cantabile',   title: 'The Essays',    sub: 'Jun — Dec',          body: 'The single most-weighted artefact. Twelve drafts is not uncommon. We read like admissions officers, not teachers.' },
+      { code: 'VI',  tempo: 'Con fuoco',   title: 'The Submission',sub: 'Oct — Jan',          body: 'Proofreading, tracking, and the nerve-steadying final read.' },
       { code: 'VII', tempo: 'Finale',      title: 'The Decision',  sub: 'Mar — May',          body: 'Comparing offers, negotiating aid, the visa pipeline, the summer reading list. Our work continues until the first seminar.' },
     ];
     const a = stages[active];

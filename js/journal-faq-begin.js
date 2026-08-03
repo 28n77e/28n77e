@@ -12,14 +12,14 @@
         <div style={{ fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: T.GOLD, marginBottom: 32, position: 'relative' }}>
           ✦ &nbsp; A note from the shelf &nbsp; ✦
         </div>
-        <div style={{ fontFamily: T.SERIF, fontSize: 72, fontWeight: 300, fontStyle: 'italic', letterSpacing: '-0.03em', lineHeight: 1.15, maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
-          &ldquo;They did not teach me how to apply.<br />
-          They taught me how to be <span style={{ color: T.GOLD, fontStyle: 'normal' }}>read</span>.&rdquo;
+        <div style={{ fontFamily: T.SERIF, fontSize: 52, fontWeight: 300, fontStyle: 'italic', letterSpacing: '-0.03em', lineHeight: 1.2, maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
+          &ldquo;Rather than just enhancing the essays themselves,<br />
+          they helped me <span style={{ color: T.GOLD, fontStyle: 'normal' }}>learn, think, and write better</span>.&rdquo;
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, marginTop: 48, position: 'relative' }}>
           <div style={{ width: 40, height: 1, background: T.GOLD }} />
           <div style={{ fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase' }}>
-            N·S &nbsp;·&nbsp; Yale '29 &nbsp;·&nbsp; Architecture
+            A·S &nbsp;·&nbsp; UIUC '30 &nbsp;·&nbsp; Computer Science - STARS Research Program
           </div>
           <div style={{ width: 40, height: 1, background: T.GOLD }} />
         </div>
