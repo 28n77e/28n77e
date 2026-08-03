@@ -145,7 +145,7 @@
     const [errors, setErrors] = React.useState({});
 
     const steps = ['Introduction', 'Candidate', 'Ambition', 'Send'];
-    const tracks = ['Undergraduate', 'Graduate'];
+    const tracks = ['Undergraduate', 'Transfer', 'Graduate'];
 
     const set = (k, v) => setData(d => ({ ...d, [k]: v }));
     const setSchool = (i, v) => setData(d => ({ ...d, schools: d.schools.map((s, idx) => idx === i ? v : s) }));

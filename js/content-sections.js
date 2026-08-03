@@ -6,17 +6,16 @@
   // ─────────────── WHO WE SERVE ───────────────
   window.WhoWeServe = function WhoWeServe() {
     const items = [
-      { n: '01', title: 'The Undergraduate', body: 'Applying from Indian, IB, or international curricula to US and UK undergraduate programmes. We begin, ideally, in Year 10.' },
-      { n: '02', title: 'The Transfer', body: 'Sophomores and juniors moving between institutions — often from top Indian universities into US colleges. A narrower, more technical craft.' },
-      { n: '03', title: 'The Graduate', body: 'Candidates for the Ivy graduate schools, MBA, MS, PhD — and the specialist programmes (Wharton, HBS, GSB, Oxford Saïd, Cambridge Judge).' },
-      { n: '04', title: 'The Scholar', body: 'Rhodes, Marshall, Schwarzman, Knight-Hennessy. A parallel track, advised by former recipients on our panel.' },
+      { n: '01', title: 'The Undergraduate', body: 'Applying from any national board, IB, or international curriculum to leading undergraduate programmes worldwide. We begin, ideally, in Year 10.' },
+      { n: '02', title: 'The Transfer', body: 'Sophomores and juniors moving between institutions, anywhere in the world. A narrower, more technical craft.' },
+      { n: '03', title: 'The Graduate', body: 'Candidates for graduate schools worldwide — MBA, MS, PhD — and the specialist programmes at leading business and professional schools.' },
     ];
     return (
       <section id="serve" style={{ background: T.PAPER, padding: '140px 72px', color: T.INK }}>
         <window.Eyebrow>§01 · Who we serve</window.Eyebrow>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 100, marginTop: 28, alignItems: 'flex-start' }}>
           <h2 style={{ fontFamily: T.SERIF, fontSize: 72, fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>
-            Four kinds of<br />
+            Three kinds of<br />
             <span style={{ fontStyle: 'italic' }}>candidate</span>, one<br />standard.
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>

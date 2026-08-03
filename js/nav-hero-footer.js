@@ -83,7 +83,7 @@
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 64 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ width: 8, height: 8, background: T.GOLD, borderRadius: '50%' }} />
-              <window.Eyebrow>MMXXVI &nbsp;·&nbsp; A Boutique Practice &nbsp;·&nbsp; <span style={{ color: T.OXBLOOD }}>Ivy League &amp; Peer Institutions</span></window.Eyebrow>
+              <window.Eyebrow>MMXXVI &nbsp;·&nbsp; A Boutique Practice &nbsp;·&nbsp; <span style={{ color: T.OXBLOOD }}>Institutions across the globe</span></window.Eyebrow>
             </div>
           </div>
 
