@@ -150,7 +150,7 @@
     );
   };
 
-  // ─────────────── OUTCOMES — filterable table ───────────────
+  // ─────────────── OUTCOMES — filterable table ──────────────
   window.Outcomes = function Outcomes() {
     const [filter, setFilter] = React.useState('all');
     const rows = [
