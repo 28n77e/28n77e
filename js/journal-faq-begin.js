@@ -80,12 +80,12 @@
   window.FAQ = function FAQ() {
     const [open, setOpen] = React.useState(0);
     const qs = [
-      { q: 'When should we begin?', a: 'For undergraduate candidates, ideally eighteen months before the first application deadline — Year 11 for most systems. Earlier is fine; later is possible but narrows the Portfolio stage. Graduate candidates we take on with nine months of runway.' },
-      { q: 'How many students do you accept each year?', a: 'Twenty-four. Across all four tracks — undergraduate, transfer, graduate, scholarship. We decline more candidates than we take on. Capacity is the constraint, not revenue.' },
-      { q: 'Do you guarantee admission?', a: 'No, and we are wary of anyone who does. Admissions is an assessment — not a formula. What we guarantee is the quality of preparation: a stronger application than the student would have produced alone.' },
-      { q: 'Do you work with students outside India?', a: 'Yes. Roughly a third of our cohort is based abroad — London, Singapore, Dubai, New York, Kenya. Video-first, with in-person intensives at our two offices each quarter.' },
-      { q: 'What are your fees?', a: 'Engagement begins at ₹6 lakh (undergraduate, full-cycle) and scales with track, number of programmes, and test preparation. A detailed letter of engagement follows the initial assessment. We offer a limited number of pro bono seats; mention it in your Begin letter.' },
-      { q: 'Can I speak to past candidates?', a: 'After the Assessment, yes. We will introduce you to two alumni, matched to your track and profile. They speak to us frankly; we ask them to speak to you the same way.' },
+      { q: 'When should we begin?', a: 'For undergraduate candidates, ideally anywhere between thirty six to eighteen months before the first application deadline — starting with Grade 9 to build the best possible profile. Later is possible but narrows the Portfolio stage. For Transfer and Graduate candidates we take on with nine months of runway.' },
+      { q: 'How many students do you accept each year?', a: 'A small number that we can personally and meticulously focus on throughout the application cycle across all tracks. Personal connect capacity is the constraint, not revenue.' },
+      { q: 'Do you guarantee admission?', a: 'No, and we are wary of anyone who does. Admissions is a journey — not a formula. What we guarantee is the quality of preparation: a much stronger application than the student would have produced alone.' },
+      { q: 'Do you work with students outside India?', a: 'Yes. Our meetings are either offline or online depending on the student location and time zone differences.' },
+      { q: 'What are your fees?', a: 'Engagement scales with the admit track, number of applications, furthered by personal requirements. We offer a limited number of pro bono/reduced fee structure seats for genuinely demonstrated needs.' },
+      { q: 'Can I speak to past candidates?', a: 'After the enrollment, yes, wherever possible.' },
     ];
     return (
       <section id="faq" style={{ background: T.PAPER_WARM, padding: '140px 72px', color: T.INK }}>

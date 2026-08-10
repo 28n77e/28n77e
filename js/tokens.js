@@ -27,23 +27,24 @@ window.NAV_SECTIONS = [
   { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes', live: true },
   { key: 'journal', href: 'journal.html', label: 'Journal', live: false },
   { key: 'faq', href: 'faq.html', label: 'FAQ', live: true },
+  { key: 'testimonials', href: 'testimonials.html', label: 'Testimonials', live: true },
 ];
 
 // The seal lockup — always rendered the same way across the site
-window.TheDot = function TheDot({ color, scale = 1, showTag = true, tagColor }) {
+window.TheDot = function TheDot({ color, scale = 1, showTag = true, tagColor, nameSize, tagSize }) {
   const T = window.THE_TOKENS;
   const ink = color || T.INK;
   const tag = tagColor || ink;
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 * scale, lineHeight: 1 }}>
       <img src="assets/logo.png" alt="28N 77E seal" style={{ height: 96 * scale, width: 96 * scale, display: 'block', flexShrink: 0 }} />
-      <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 22 * scale, fontWeight: 600, letterSpacing: '0.01em', color: ink, lineHeight: 1, whiteSpace: 'nowrap' }}>
+      <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: nameSize || 22 * scale, fontWeight: 600, letterSpacing: '0.01em', color: ink, lineHeight: 1, whiteSpace: 'nowrap' }}>
         28N 77E
       </div>
       {showTag && (
         <div style={{ marginLeft: 2 * scale, display: 'flex', alignItems: 'center', gap: 10 * scale }}>
           <div style={{ fontFamily: T.SERIF, fontSize: 16 * scale, color: tag, lineHeight: 1 }}>—</div>
-          <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 24 * scale, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: tag, lineHeight: 1, whiteSpace: 'nowrap' }}>
+          <div style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: tagSize || 24 * scale, fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: tag, lineHeight: 1, whiteSpace: 'nowrap' }}>
             The Higher Education Consultants
           </div>
         </div>

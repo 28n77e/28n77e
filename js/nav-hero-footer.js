@@ -21,10 +21,10 @@
         backdropFilter: 'blur(14px) saturate(1.1)',
         borderBottom: `1px solid ${T.RULE}`,
         transition: 'padding .35s cubic-bezier(.2,.7,.3,1), background .35s, border-color .35s',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 48,
       }}>
         <a href="index.html" style={{ textDecoration: 'none' }}>
-          <window.TheDot scale={0.9} showTag={true} color={T.INK} />
+          <window.TheDot scale={0.9} showTag={true} color={T.INK} nameSize={18.8} tagSize={20.6} />
         </a>
         <div style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
           {window.NAV_SECTIONS.filter(s => s.live).map(s => (
@@ -51,7 +51,7 @@
             onMouseEnter={e => e.currentTarget.style.background = T.INK_DEEP}
             onMouseLeave={e => e.currentTarget.style.background = T.INK}
           >
-            Get Started! &nbsp;→
+            Start &nbsp;→
           </a>
         </div>
       </nav>
