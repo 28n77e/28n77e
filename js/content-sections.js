@@ -162,7 +162,7 @@
       { year: '2026', name: 'A.S.', school: 'University of California Davis', programme: 'Computer Science', country: 'USA', cat: 'ug' },
       { year: '2026', name: 'A.S.', school: 'University of California Santa Barbara', programme: 'Computer Science', country: 'USA', cat: 'ug' },
       { year: '2026', name: 'A.S.', school: 'University of California San Diego', programme: 'Computer Science', country: 'USA', cat: 'ug' },
-      { year: '2026', name: 'A.S.', school: 'University of Illinois Urbana-Champaign', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of Illinois Urbana-Champaign', programme: 'Computer Science - STARS', country: 'USA', cat: 'ug' },
       { year: '2026', name: 'A.S.', school: 'Plaksha University', programme: 'Computer Science', country: 'India', cat: 'ug' },
       { year: '2026', name: 'A.S.', school: 'University of Waikato', programme: 'Computer Science', country: 'New Zealand', cat: 'ug' },
       { year: '2026', name: 'A.S.', school: 'Victoria University of Wellington Haranga Waka', programme: 'Computer Science', country: 'New Zealand', cat: 'ug' },
