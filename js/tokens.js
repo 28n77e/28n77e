@@ -24,9 +24,9 @@ window.NAV_SECTIONS = [
   { key: 'home', href: 'index.html', label: 'Home', live: true },
   { key: 'about', href: 'about.html', label: 'About', live: true },
   { key: 'approach', href: 'approach.html', label: 'Approach', live: true },
-  { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes', live: false },
+  { key: 'outcomes', href: 'outcomes.html', label: 'Outcomes', live: true },
   { key: 'journal', href: 'journal.html', label: 'Journal', live: false },
-  { key: 'faq', href: 'faq.html', label: 'FAQ', live: false },
+  { key: 'faq', href: 'faq.html', label: 'FAQ', live: true },
 ];
 
 // The seal lockup — always rendered the same way across the site

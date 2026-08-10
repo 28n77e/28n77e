@@ -69,7 +69,7 @@
             </div>
           </div>
           <div style={{ fontFamily: T.SERIF, fontSize: 17, fontStyle: 'italic', opacity: 0.75, maxWidth: 380, lineHeight: 1.6, borderLeft: `2px solid ${T.GOLD}`, paddingLeft: 20 }}>
-            Our method is slow on purpose. We run on the admissions calendar, not yours — and begin, for undergraduates, eighteen months out.
+            Our method is slow on purpose. We run on the admissions calendar — and begin eighteen to twenty-four months out.
           </div>
         </div>
 
@@ -154,30 +154,29 @@
   window.Outcomes = function Outcomes() {
     const [filter, setFilter] = React.useState('all');
     const rows = [
-      { year: '2026', name: 'A.M.', school: 'Harvard University', programme: 'Economics', city: 'New York, NY', cat: 'ug' },
-      { year: '2026', name: 'P.R.', school: 'University of Pennsylvania', programme: 'Wharton, BS', city: 'Greenwich, CT', cat: 'ug' },
-      { year: '2026', name: 'N.S.', school: 'Yale University', programme: 'Architecture', city: 'Chicago, IL', cat: 'ug' },
-      { year: '2026', name: 'K.M.', school: 'Princeton University', programme: 'Computer Science', city: 'Palo Alto, CA', cat: 'ug' },
-      { year: '2026', name: 'V.I.', school: 'Columbia Business School', programme: 'MBA', city: 'Boston, MA', cat: 'grad' },
-      { year: '2026', name: 'S.D.', school: 'Stanford GSB', programme: 'MBA', city: 'Seattle, WA', cat: 'grad' },
-      { year: '2026', name: 'R.A.', school: 'Brown University', programme: 'Literary Arts', city: 'Brooklyn, NY', cat: 'ug' },
-      { year: '2026', name: 'I.G.', school: 'Dartmouth College', programme: 'Government', city: 'Washington, DC', cat: 'ug' },
-      { year: '2025', name: 'A.B.', school: 'Harvard University', programme: 'History & Literature', city: 'Los Angeles, CA', cat: 'ug' },
-      { year: '2025', name: 'M.K.', school: 'Cornell University', programme: 'Engineering', city: 'Austin, TX', cat: 'ug' },
-      { year: '2025', name: 'T.N.', school: 'Yale University', programme: 'Economics', city: 'Scarsdale, NY', cat: 'ug' },
-      { year: '2025', name: 'J.P.', school: 'Harvard Law School', programme: 'JD', city: 'Washington, DC', cat: 'grad' },
-      { year: '2025', name: 'Z.H.', school: 'MIT Sloan', programme: 'MBA', city: 'San Francisco, CA', cat: 'grad' },
-      { year: '2025', name: 'L.B.', school: 'Rhodes Scholarship', programme: '— Oxford', city: 'Boston, MA', cat: 'scholar' },
-      { year: '2024', name: 'A.V.', school: 'Princeton University', programme: 'Physics', city: 'Cambridge, MA', cat: 'ug' },
-      { year: '2024', name: 'E.F.', school: 'Columbia University', programme: 'English', city: 'Manhattan, NY', cat: 'ug' },
-      { year: '2024', name: 'D.N.', school: 'Knight-Hennessy Scholars', programme: '— Stanford', city: 'Menlo Park, CA', cat: 'scholar' },
+      { year: '2026', name: 'A.S.', school: 'Purdue University', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of Maryland', programme: 'Computer Science', country: 'USA', cat: 'ug' , scholarship: "FIRE: First-Year Innovation and Research"},
+      { year: '2026', name: 'A.S.', school: 'University of Massachusetts Amherst', programme: 'Computer Science', country: 'USA', cat: 'ug', scholarship: "Chancellor's Award" },      
+      { year: '2026', name: 'A.S.', school: 'University of Wisconsin-Madison', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of California Irvine', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of California Davis', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of California Santa Barbara', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of California San Diego', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of Illinois Urbana-Champaign', programme: 'Computer Science', country: 'USA', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'Plaksha University', programme: 'Computer Science', country: 'India', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'University of Waikato', programme: 'Computer Science', country: 'New Zealand', cat: 'ug' },
+      { year: '2026', name: 'A.S.', school: 'Victoria University of Wellington Haranga Waka', programme: 'Computer Science', country: 'New Zealand', cat: 'ug' },
     ];
-    const filtered = filter === 'all' ? rows : rows.filter(r => r.cat === filter);
+    const degreeLabel = r => r.cat === 'ug' ? 'Undergraduate' : 'Graduate';
+    const filtered = filter === 'all' ? rows
+      : filter === 'ug' ? rows.filter(r => degreeLabel(r) === 'Undergraduate')
+      : filter === 'grad' ? rows.filter(r => degreeLabel(r) === 'Graduate')
+      : rows.filter(r => !!r.scholarship);
     const filters = [
-      { id: 'all', label: 'All · 17' },
-      { id: 'ug', label: 'Undergraduate · 12' },
-      { id: 'grad', label: 'Graduate · 3' },
-      { id: 'scholar', label: 'Scholarships · 2' },
+      { id: 'all', label: `All · ${rows.length}` },
+      { id: 'ug', label: `Undergraduate · ${rows.filter(r => degreeLabel(r) === 'Undergraduate').length}` },
+      { id: 'grad', label: `Graduate · ${rows.filter(r => degreeLabel(r) === 'Graduate').length}` },
+      { id: 'scholar', label: `Scholarships · ${rows.filter(r => !!r.scholarship).length}` },
     ];
     return (
       <section id="outcomes" style={{ background: T.PAPER, padding: '140px 72px', color: T.INK }}>
@@ -189,7 +188,7 @@
             </h2>
           </div>
           <div style={{ fontFamily: T.SERIF, fontSize: 17, fontStyle: 'italic', opacity: 0.75, lineHeight: 1.55 }}>
-            We name schools, not students — names are always anonymised. A full list, with references, is shared after the initial assessment.
+            We name schools, not students — names are always anonymised.
           </div>
         </div>
 
@@ -208,12 +207,12 @@
 
         {/* Ledger table */}
         <div style={{ borderTop: `1.5px solid ${T.INK}` }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px 1fr 2fr 1.5fr 1fr', padding: '14px 0', fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', opacity: 0.55, borderBottom: `1px solid ${T.RULE}` }}>
-            <div>Year</div><div>Candidate</div><div>Institution</div><div>Programme</div><div>From</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '80px 2fr 1fr 1.5fr 1.3fr 1fr', padding: '14px 0', fontFamily: T.MONO, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', opacity: 0.55, borderBottom: `1px solid ${T.RULE}` }}>
+            <div>Admit Year</div><div>Institution</div><div>Country</div><div>Programme</div><div>Scholarship</div><div>Degree</div>
           </div>
           {filtered.map((r, i) => (
             <div key={i} style={{
-              display: 'grid', gridTemplateColumns: '80px 1fr 2fr 1.5fr 1fr',
+              display: 'grid', gridTemplateColumns: '80px 2fr 1fr 1.5fr 1.3fr 1fr',
               padding: '22px 0', borderBottom: `1px solid ${T.RULE}`,
               transition: 'background .12s, padding-left .15s',
               cursor: 'default',
@@ -222,23 +221,23 @@
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0'; }}
             >
               <div style={{ fontFamily: T.MONO, fontSize: 12, opacity: 0.6 }}>{r.year}</div>
-              <div style={{ fontFamily: T.SERIF, fontSize: 16, fontStyle: 'italic', opacity: 0.85 }}>{r.name}</div>
               <div style={{ fontFamily: T.SERIF, fontSize: 18, fontWeight: 400 }}>{r.school}</div>
+              <div style={{ fontFamily: T.MONO, fontSize: 11, opacity: 0.55, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{r.country}</div>
               <div style={{ fontFamily: T.SERIF, fontSize: 15, opacity: 0.7 }}>{r.programme}</div>
-              <div style={{ fontFamily: T.MONO, fontSize: 11, opacity: 0.55, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{r.city}</div>
+              <div style={{ fontFamily: T.SERIF, fontSize: 15, opacity: 0.7 }}>{r.scholarship || '—'}</div>
+              <div style={{ fontFamily: T.MONO, fontSize: 11, opacity: 0.55, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{degreeLabel(r)}</div>
             </div>
           ))}
         </div>
 
         {/* Universities wall */}
         <div style={{ marginTop: 120 }}>
-          <window.Eyebrow>Partner admits · 2020 — 2026</window.Eyebrow>
+          <window.Eyebrow>Partner admits</window.Eyebrow>
           <div style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: '8px 28px', fontFamily: T.SERIF, fontSize: 28, fontWeight: 300, letterSpacing: '-0.01em', lineHeight: 1.35, color: T.INK }}>
             {[
-              'Harvard', 'Yale', 'Princeton', 'Columbia', 'Brown', 'Dartmouth', 'Cornell', 'Penn',
-              'Stanford', 'MIT', 'Oxford', 'Cambridge', 'LSE', 'Imperial', 'UCL', 'Edinburgh',
-              'Chicago', 'Northwestern', 'Duke', 'Johns Hopkins', 'Georgetown', 'NYU',
-              'HBS', 'Wharton', 'GSB', 'Sloan', 'Booth', 'Kellogg', 'Saïd', 'Judge',
+              'Purdue', 'Maryland', 'UMass Amherst', 'Wisconsin',
+              'UC Irvine', 'UC Davis', 'UC Santa Barbara', 'UC San Diego', 'Illinois',
+              'Plaksha', 'Waikato', 'Victoria Wellington',
             ].map((u, i) => (
               <span key={u} style={{ fontStyle: i % 3 === 1 ? 'italic' : 'normal', opacity: 0.7 + (i % 3) * 0.1 }}>
                 {u}<span style={{ color: T.GOLD, marginLeft: 2 }}>·</span>

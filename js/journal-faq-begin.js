@@ -96,7 +96,7 @@
               Six that come up<br /><span style={{ fontStyle: 'italic' }}>often</span><span style={{ color: T.GOLD }}>.</span>
             </h2>
             <div style={{ fontFamily: T.SERIF, fontSize: 17, fontStyle: 'italic', opacity: 0.75, lineHeight: 1.55, maxWidth: 360 }}>
-              If yours isn't here, write — we read everything that arrives in the Monday pouch.
+              If yours isn't here, write — we read everything that arrives in the email pouch.
             </div>
           </div>
           <div style={{ borderTop: `1px solid ${T.RULE}` }}>
