@@ -13,7 +13,7 @@
       {
         name: 'Parent of S.K.',
         detail: '2025',
-        body: `I want to express my heartfelt gratitude for the incredible support and assistance you have provided to S.K. regarding his US and UK Undergrad admissions. I would also like to highlight an instance from Oct'24 when you were dealing with a family emergency. Despite this, you made yourself available to S.K. and his classmates, guided them multiple times, ensuring that they met their Early Action deadlines. We are immensely grateful for your exceptional guidance and dedication, which have been instrumental in S.K.'s successful admissions to Colorado College, Case Western Reserve University, Fordham University, Queen Mary University, King's College London, Durham University, and Manchester University. I also want to extend my heartfelt thanks for the genuine care and support in nurturing S.K.`,
+        body: `I want to express my heartfelt gratitude for the incredible support and assistance you have provided to S.K. regarding his US and UK Undergrad admissions. I would also like to highlight an instance from Oct'24 when you were dealing with a family emergency. Despite this, you made yourself available to S.K. and others, guided them multiple times, ensuring that they met their Early Action deadlines. We are immensely grateful for your exceptional guidance and dedication, which have been instrumental in S.K.'s successful admissions to Colorado College, Case Western Reserve University, Fordham University, Queen Mary University, King's College London, Durham University, and Manchester University. I also want to extend my heartfelt thanks for the genuine care and support in nurturing S.K.`,
       },
     ];
 
