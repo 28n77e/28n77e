@@ -140,6 +140,7 @@
       firstName: '', lastName: '', email: '', phone: '',
       track: '', year: '', currentSchool: '', curriculum: '', curriculumOther: '', curriculumState: '', schools: [''], gpa: '', test: '',
       background: '', extracurriculars: '', whyUniversities: '', aboutYou: '',
+      botcheck: false,
     });
     const [submitted, setSubmitted] = React.useState(false);
     const [errors, setErrors] = React.useState({});
@@ -194,15 +195,20 @@
         : data.curriculum === 'State Board' ? `State Board — ${data.curriculumState}`
         : data.curriculum;
 
-      fetch('https://formsubmit.co/ajax/connect@28N77E.in', {
+      // Web3Forms access keys are meant to be public: enquiries only go to the
+      // address the key was registered with.
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New enquiry — ${data.firstName} ${data.lastName}`,
-          _template: 'table',
+          access_key: 'cb2a1a51-da6a-4235-aca8-24da33472350',
+          subject: `New enquiry — ${data.firstName} ${data.lastName}`,
+          from_name: '28N 77E website',
+          // Honeypot — only present if a bot ticked the hidden checkbox
+          ...(data.botcheck && { botcheck: true }),
           'First Name': data.firstName,
           'Last Name': data.lastName,
-          'Email': data.email,
+          email: data.email, // lowercase so replies go to the applicant
           'Phone': data.phone,
           'Track': data.track,
           'Current School': data.currentSchool,
@@ -386,11 +392,16 @@
                 <Summary data={data} />
                 {sendError && (
                   <div style={{ fontFamily: T.MONO, fontSize: 11, letterSpacing: '0.1em', color: T.GOLD, marginTop: 24 }}>
-                    · Something went wrong sending this — please try again.
+                    · Something went wrong sending this — please try again, or email us at{' '}
+                    <a href="mailto:connect@28N77E.in">connect@28N77E.in</a>.
                   </div>
                 )}
               </Fieldset>
             )}
+
+            {/* Honeypot — hidden from people; spam bots tend to tick it */}
+            <input type="checkbox" name="botcheck" checked={data.botcheck} onChange={e => set('botcheck', e.target.checked)}
+              style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
             {/* Nav */}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 48, paddingTop: 32, borderTop: `1px solid ${T.RULE_DARK}` }}>
